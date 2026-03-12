@@ -2,6 +2,7 @@ import 'package:cached_network_image/cached_network_image.dart';
 import 'package:flutter/material.dart';
 import '../../core/theme/app_colors.dart';
 import '../../data/models/article_model.dart';
+import 'package:intl/intl.dart';
 
 class NewsDetailsScreen extends StatelessWidget {
   final Article article;
@@ -11,20 +12,26 @@ class NewsDetailsScreen extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
-    final dateStr = article.publishedAt.split('T').first;
+    
+    // Format date using intl
+    String formattedDate = '';
+    try {
+      final dateTime = DateTime.parse(article.publishedAt);
+      formattedDate = DateFormat('yyyy-MM-dd').format(dateTime);
+    } catch (e) {
+      formattedDate = article.publishedAt.split('T').first;
+    }
 
     return Scaffold(
       body: Stack(
         children: [
           // Header Image with Hero
-          Positioned(
-            top: 0,
-            left: 0,
-            right: 0,
-            height: MediaQuery.of(context).size.height * 0.65,
-            child: Hero(
-              tag: 'article_${article.url}',
-              child: article.urlToImage != null
+          Hero(
+            tag: 'article_${article.url}',
+            child: SizedBox(
+              height: MediaQuery.of(context).size.height * 0.65,
+              width: double.infinity,
+              child: article.urlToImage != null && article.urlToImage!.isNotEmpty
                   ? CachedNetworkImage(
                       imageUrl: article.urlToImage!,
                       fit: BoxFit.cover,
@@ -36,79 +43,77 @@ class NewsDetailsScreen extends StatelessWidget {
           ),
           
           // Gradient Overlay
-          Positioned.fill(
-            child: Container(
-              decoration: BoxDecoration(
-                gradient: LinearGradient(
-                  begin: Alignment.bottomCenter,
-                  end: Alignment.topCenter,
-                  colors: [
-                    AppColors.black.withOpacity(1.0),
-                    AppColors.black.withOpacity(0.6),
-                    Colors.transparent,
-                  ],
-                  stops: const [0.35, 0.6, 1.0],
-                ),
+          Container(
+            height: MediaQuery.of(context).size.height * 0.65,
+            decoration: BoxDecoration(
+              gradient: LinearGradient(
+                begin: Alignment.bottomCenter,
+                end: Alignment.topCenter,
+                colors: [
+                  AppColors.black.withOpacity(1.0),
+                  AppColors.black.withOpacity(0.4),
+                  Colors.transparent,
+                ],
+                stops: const [0.0, 0.4, 1.0],
               ),
             ),
           ),
 
           // Content
-          Positioned.fill(
-            child: SingleChildScrollView(
-              padding: const EdgeInsets.symmetric(horizontal: 24),
-              physics: const BouncingScrollPhysics(),
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  SizedBox(height: MediaQuery.of(context).size.height * 0.45),
-                  // Title
-                  Text(
-                    article.title,
-                    style: theme.textTheme.headlineLarge, // 29sp Bold #f2f2f2
-                  ),
-                  const SizedBox(height: 24), // 24dp spacing as per spec
-                  // Source and Date
-                  Row(
-                    mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                    children: [
-                      Expanded(
-                        child: Text(
-                          article.sourceName ?? 'Unknown',
-                          style: theme.textTheme.headlineMedium, // 20sp Regular #f2f2f2
-                        ),
+          SingleChildScrollView(
+            padding: const EdgeInsets.symmetric(horizontal: 24),
+            physics: const BouncingScrollPhysics(),
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                SizedBox(height: MediaQuery.of(context).size.height * 0.45),
+                // Title - 29sp Bold #f2f2f2 (银色/White-ish)
+                Text(
+                  article.title,
+                  style: theme.textTheme.headlineLarge,
+                ),
+                const SizedBox(height: 24),
+                // Source and Date - 20sp Regular #f2f2f2
+                Row(
+                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                  children: [
+                    Expanded(
+                      child: Text(
+                        article.sourceName ?? 'Unknown',
+                        style: theme.textTheme.headlineMedium,
                       ),
-                      Text(
-                        dateStr,
-                        style: theme.textTheme.headlineMedium, // 20sp Regular #f2f2f2
-                      ),
-                    ],
-                  ),
-                  const SizedBox(height: 64), // 64dp spacing as per spec
-                  // Description / Content
-                  Text(
-                    article.description ?? article.content ?? 'No content available.',
-                    style: theme.textTheme.bodyMedium, // 14sp Regular #bababa
-                  ),
-                  const SizedBox(height: 100), // Bottom padding
-                ],
-              ),
+                    ),
+                    Text(
+                      formattedDate,
+                      style: theme.textTheme.headlineMedium,
+                    ),
+                  ],
+                ),
+                const SizedBox(height: 64),
+                // Description - 14sp Regular #bababa
+                Text(
+                  article.description ?? article.content ?? 'No content available.',
+                  style: theme.textTheme.bodyMedium,
+                ),
+                const SizedBox(height: 100),
+              ],
             ),
           ),
 
-          // Back Button at 42dp from top
+          // Back Button
           Positioned(
             top: 42,
             left: 16,
-            child: Material(
-              color: Colors.transparent,
-              child: InkWell(
-                onTap: () => Navigator.pop(context),
-                borderRadius: BorderRadius.circular(30),
-                child: const Padding(
-                  padding: EdgeInsets.all(8.0),
-                  child: Icon(Icons.arrow_back, color: AppColors.white, size: 28),
+            child: InkWell(
+              onTap: () => Navigator.pop(context),
+              borderRadius: BorderRadius.circular(30),
+              child: Container(
+                padding: const EdgeInsets.all(8),
+                decoration: BoxDecoration(
+                  color: Colors.black.withOpacity(0.35),
+                  shape: BoxShape.circle,
                 ),
+                child: const Icon(Icons.arrow_back, color: AppColors.white, size: 28),
               ),
             ),
           ),

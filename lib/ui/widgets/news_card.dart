@@ -2,6 +2,7 @@ import 'package:cached_network_image/cached_network_image.dart';
 import 'package:flutter/material.dart';
 import '../../data/models/article_model.dart';
 import '../../core/theme/app_colors.dart';
+import 'package:intl/intl.dart';
 
 class NewsCard extends StatelessWidget {
   final Article article;
@@ -16,7 +17,15 @@ class NewsCard extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
-    final dateStr = article.publishedAt.split('T').first;
+    
+    // Format date using intl
+    String formattedDate = '';
+    try {
+      final dateTime = DateTime.parse(article.publishedAt);
+      formattedDate = DateFormat('yyyy-MM-dd').format(dateTime);
+    } catch (e) {
+      formattedDate = article.publishedAt.split('T').first;
+    }
 
     return Padding(
       padding: const EdgeInsets.fromLTRB(16, 12, 16, 12),
@@ -41,31 +50,31 @@ class NewsCard extends StatelessWidget {
             fit: StackFit.expand,
             children: [
               // Background Image
-              if (article.urlToImage != null)
+              if (article.urlToImage != null && article.urlToImage!.isNotEmpty)
                 CachedNetworkImage(
                   imageUrl: article.urlToImage!,
                   fit: BoxFit.cover,
                   placeholder: (context, url) => Container(color: AppColors.darkGrey),
                   errorWidget: (context, url, error) => Container(
                     color: AppColors.darkGrey,
-                    child: const Icon(Icons.broken_image, color: Colors.white24, size: 40),
+                    child: const Icon(Icons.news, color: Colors.white24, size: 40),
                   ),
                 )
               else
-                Container(color: AppColors.darkGrey),
+                Container(color: AppColors.darkGrey, child: const Icon(Icons.news, color: Colors.white10, size: 60)),
                 
-              // Overlay Gradient (More dramatic for readability)
+              // Overlay Gradient
               Container(
                 decoration: BoxDecoration(
                   gradient: LinearGradient(
                     begin: Alignment.bottomCenter,
                     end: Alignment.topCenter,
                     colors: [
-                      Colors.black.withOpacity(0.9),
+                      Colors.black.withOpacity(0.95),
                       Colors.black.withOpacity(0.4),
                       Colors.transparent,
                     ],
-                    stops: const [0.0, 0.6, 1.0],
+                    stops: const [0.0, 0.55, 1.0],
                   ),
                 ),
               ),
@@ -79,24 +88,24 @@ class NewsCard extends StatelessWidget {
                   children: [
                     Text(
                       article.title,
-                      maxLines: 4,
+                      maxLines: 3,
                       overflow: TextOverflow.ellipsis,
-                      style: theme.textTheme.headlineMedium, // 20sp Regular #f2f2f2
+                      style: theme.textTheme.headlineMedium,
                     ),
-                    const SizedBox(height: 16),
+                    const SizedBox(height: 12),
                     Row(
                       mainAxisAlignment: MainAxisAlignment.spaceBetween,
                       children: [
                         Expanded(
                           child: Text(
-                            article.sourceName?.toUpperCase() ?? 'UNKNOWN',
-                            style: theme.textTheme.titleSmall, // 12sp Bold #bababa
+                            article.sourceName?.toUpperCase() ?? 'NEWS',
+                            style: theme.textTheme.titleSmall,
                             overflow: TextOverflow.ellipsis,
                           ),
                         ),
                         Text(
-                          dateStr,
-                          style: theme.textTheme.titleSmall, // 12sp Bold #bababa
+                          formattedDate,
+                          style: theme.textTheme.titleSmall,
                         ),
                       ],
                     ),
