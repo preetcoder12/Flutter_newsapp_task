@@ -5,7 +5,7 @@ import 'app_colors.dart';
 class AppTheme {
   static ThemeData get darkTheme {
     final baseTheme = ThemeData.dark();
-    final robotoSlab = GoogleFonts.robotoSlab();
+
 
     return baseTheme.copyWith(
       scaffoldBackgroundColor: AppColors.darkGrey,

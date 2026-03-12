@@ -57,11 +57,11 @@ class NewsCard extends StatelessWidget {
                   placeholder: (context, url) => Container(color: AppColors.darkGrey),
                   errorWidget: (context, url, error) => Container(
                     color: AppColors.darkGrey,
-                    child: const Icon(Icons.news, color: Colors.white24, size: 40),
+                    child: const Icon(Icons.article, color: Colors.white24, size: 40),
                   ),
                 )
               else
-                Container(color: AppColors.darkGrey, child: const Icon(Icons.news, color: Colors.white10, size: 60)),
+                Container(color: AppColors.darkGrey, child: const Icon(Icons.article, color: Colors.white10, size: 60)),
                 
               // Overlay Gradient
               Container(
