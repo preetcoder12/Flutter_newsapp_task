@@ -4,13 +4,14 @@ import 'core/theme/app_theme.dart';
 import 'data/datasources/news_local_datasource.dart';
 import 'logic/providers/news_provider.dart';
 import 'ui/screens/headlines_screen.dart';
+import 'package:flutter_dotenv/flutter_dotenv.dart';
 
 void main() async {
   WidgetsFlutterBinding.ensureInitialized();
   
-  // Initialize Local Data Source (Hive)
   final localDataSource = NewsLocalDataSource();
   await localDataSource.init();
+  await dotenv.load(fileName: ".env");
   
   runApp(
     ProviderScope(

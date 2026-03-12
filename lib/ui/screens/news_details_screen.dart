@@ -13,7 +13,6 @@ class NewsDetailsScreen extends StatelessWidget {
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
     
-    // Format date using intl
     String formattedDate = '';
     try {
       final dateTime = DateTime.parse(article.publishedAt);
@@ -25,7 +24,6 @@ class NewsDetailsScreen extends StatelessWidget {
     return Scaffold(
       body: Stack(
         children: [
-          // Header Image with Hero
           Hero(
             tag: 'article_${article.url}',
             child: SizedBox(
@@ -42,7 +40,6 @@ class NewsDetailsScreen extends StatelessWidget {
             ),
           ),
           
-          // Gradient Overlay
           Container(
             height: MediaQuery.of(context).size.height * 0.65,
             decoration: BoxDecoration(
@@ -59,7 +56,6 @@ class NewsDetailsScreen extends StatelessWidget {
             ),
           ),
 
-          // Content
           SingleChildScrollView(
             padding: const EdgeInsets.symmetric(horizontal: 24),
             physics: const BouncingScrollPhysics(),
@@ -67,13 +63,11 @@ class NewsDetailsScreen extends StatelessWidget {
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 SizedBox(height: MediaQuery.of(context).size.height * 0.45),
-                // Title - 29sp Bold #f2f2f2 (银色/White-ish)
                 Text(
                   article.title,
                   style: theme.textTheme.headlineLarge,
                 ),
                 const SizedBox(height: 24),
-                // Source and Date - 20sp Regular #f2f2f2
                 Row(
                   mainAxisAlignment: MainAxisAlignment.spaceBetween,
                   children: [
@@ -90,7 +84,6 @@ class NewsDetailsScreen extends StatelessWidget {
                   ],
                 ),
                 const SizedBox(height: 64),
-                // Description - 14sp Regular #bababa
                 Text(
                   article.description ?? article.content ?? 'No content available.',
                   style: theme.textTheme.bodyMedium,
@@ -100,7 +93,6 @@ class NewsDetailsScreen extends StatelessWidget {
             ),
           ),
 
-          // Back Button
           Positioned(
             top: 42,
             left: 16,

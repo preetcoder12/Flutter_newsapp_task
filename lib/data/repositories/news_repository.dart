@@ -13,24 +13,19 @@ class NewsRepository {
   });
 
   Future<List<Article>> getTopHeadlines() async {
-    final connectivityResult = await Connectivity().checkConnectivity();
-    
-    // Check if connected to internet (mobile or wifi)
-    final bool hasConnection = !connectivityResult.contains(ConnectivityResult.none);
+    final connectivity = await Connectivity().checkConnectivity();
+    final hasConnection = !connectivity.contains(ConnectivityResult.none);
 
     if (hasConnection) {
       try {
         final articles = await remoteDataSource.fetchTopHeadlines();
-        // Cache for offline use
         await localDataSource.cacheArticles(articles);
         return articles;
       } catch (e) {
-        // Fallback to cache if remote fails
         return localDataSource.getCachedArticles();
       }
-    } else {
-      // Offline mode: load from persistence
-      return localDataSource.getCachedArticles();
     }
+    
+    return localDataSource.getCachedArticles();
   }
 }

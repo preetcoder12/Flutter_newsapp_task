@@ -18,7 +18,6 @@ class NewsCard extends StatelessWidget {
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
     
-    // Format date using intl
     String formattedDate = '';
     try {
       final dateTime = DateTime.parse(article.publishedAt);
@@ -49,7 +48,6 @@ class NewsCard extends StatelessWidget {
           child: Stack(
             fit: StackFit.expand,
             children: [
-              // Background Image
               if (article.urlToImage != null && article.urlToImage!.isNotEmpty)
                 CachedNetworkImage(
                   imageUrl: article.urlToImage!,
@@ -61,9 +59,11 @@ class NewsCard extends StatelessWidget {
                   ),
                 )
               else
-                Container(color: AppColors.darkGrey, child: const Icon(Icons.article, color: Colors.white10, size: 60)),
+                Container(
+                  color: AppColors.darkGrey,
+                  child: const Icon(Icons.article, color: Colors.white10, size: 60),
+                ),
                 
-              // Overlay Gradient
               Container(
                 decoration: BoxDecoration(
                   gradient: LinearGradient(
@@ -79,7 +79,6 @@ class NewsCard extends StatelessWidget {
                 ),
               ),
               
-              // Content
               Padding(
                 padding: const EdgeInsets.all(16.0),
                 child: Column(
